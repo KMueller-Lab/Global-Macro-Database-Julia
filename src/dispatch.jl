@@ -106,7 +106,7 @@ function _print_summary(df, anything, country, selected_version, version_opt, ra
 end
 
 # --- source-level loader -----------------------------------------------------
-function _load_source_data(src_name, anything, country_arg)
+function _load_source_data(src_name, anything, country_arg, start_yr=nothing, end_yr=nothing)
     cs_prefix = cs_column_prefix(src_name)
     name = normalize_source_name(src_name)
     src_tokens = tokens(name)
@@ -143,18 +143,25 @@ function _load_source_data(src_name, anything, country_arg)
             end
             "countryname" in names(srcdf) && push!(keep, "countryname")
             "id" in names(srcdf) && push!(keep, "id")
-            out = srcdf[:, keep]
-            if !isempty(country_arg)
-                target = uppercase(country_arg)
-                out = out[uppercase.(string.(out.ISO3)) .== target, :]
-            end
-            return out
+            return _filter_source_df(srcdf[:, keep], country_arg, start_yr, end_yr)
         end
         avail = strip_source_prefix(names(srcdf), prefix)
         fail(498, "This source doesn't have data on $anything. It has data on $(join(avail, ' ')).")
     end
 
-    return srcdf
+    return _filter_source_df(srcdf, country_arg, start_yr, end_yr)
+end
+
+# Apply the country and year filters to one source's data, then drop columns
+# left empty (parity with Stata, Python and R). An unknown country gives no rows.
+function _filter_source_df(df::DataFrame, country_arg, start_yr, end_yr)
+    if !isempty(country_arg) && "ISO3" in names(df)
+        targets = Set(tokens(uppercase(country_arg)))
+        df = df[in.(uppercase.(string.(df.ISO3)), Ref(targets)), :]
+    end
+    df = apply_year_range(df, start_yr, end_yr)
+    nrow(df) > 0 && (df = _drop_all_missing_columns(df))
+    return df
 end
 
 # --- main entry point --------------------------------------------------------
@@ -320,7 +327,7 @@ function gmd(; variables=nothing, country=nothing, version=nothing, raw=nothing,
         return nothing
     end
     if has_sources
-        return _load_source_data(string(sources_v), anything, country_arg)
+        return _load_source_data(string(sources_v), anything, country_arg, start_yr, end_yr)
     end
 
     # --- vars mode -----------------------------------------------------------

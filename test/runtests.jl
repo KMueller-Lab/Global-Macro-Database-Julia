@@ -106,6 +106,14 @@ GMD.use_fixtures(FIXTURES, TESTCACHE)
         @test e isa GMDCommandError && occursin("It has data on CPI nGDP rGDP.", e.msg)
 
         @test_throws GMDCommandError gmd(sources="NOPE")
+
+        # Country and year filters apply with or without a variable.
+        df = gmd(sources="IMF_IFS", country="USA")
+        @test nrow(df) > 0 && all(==("USA"), string.(df.ISO3))
+        @test !any(c -> all(ismissing, df[!, c]), names(df))
+        df = gmd(sources="IMF_IFS", country=["USA", "CHN"], start_year=2020, end_year=2022)
+        @test Set(string.(df.ISO3)) == Set(["USA", "CHN"])
+        @test all(y -> 2020 <= y <= 2022, df.year)
     end
 
     @testset "source name aliases" begin
