@@ -37,7 +37,7 @@ GMD.use_fixtures(FIXTURES, TESTCACHE)
     @testset "argument validation" begin
         out = capture(() -> gmd(print_option="GMD"))
         @test occursin("Global Macro Database", out)
-        @test occursin("33714", out)
+        @test occursin("Very Long-Run Costs of Financial Crises", out)
 
         out = capture(() -> gmd(print_option="Stata"))
         @test occursin("gmd", out)

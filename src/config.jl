@@ -18,9 +18,8 @@ const ID_COLS = ["ISO3", "year", "id", "countryname"]
 const ISSUES_URL = "https://github.com/KMueller-Lab/Global-Macro-Database"
 const NETWORK_HINT = "If you have active internet access, specify the option: gmd(network=\"yes\")"
 
-const APA_GMD = "Müller, K., Xu, C., Lehbib, M., & Chen, Z. (2025). " *
-    "The Global Macro Database: A New International Macroeconomic Dataset " *
-    "(NBER Working Paper No. 33714)."
+const APA_GMD = "Müller, K., Xu, C., & Lehbib, M. (2026). " *
+    "The Very Long-Run Costs of Financial Crises. Working Paper."
 const APA_PACKAGE = "Lehbib, M. & Müller, K. (2025). gmd: The Easy Way to " *
     "Access the World's Most Comprehensive Macroeconomic Database. Working Paper."
 

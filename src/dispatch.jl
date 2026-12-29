@@ -74,7 +74,7 @@ function _print_summary(df, anything, country, selected_version, version_opt, ra
     nvars <= 0 && fail(498, "The database has no data on $anything for $country")
     nrow(df) <= 0 && return nothing
 
-    emit("Global Macro Database by Müller, Xu, Lehbib, and Chen (2025)")
+    emit("Global Macro Database by Müller, Xu, and Lehbib (2026)")
     emit("Website: https://www.globalmacrodata.com")
     emit("")
     emit("When using these data, please cite:")
